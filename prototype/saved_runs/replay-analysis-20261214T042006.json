@@ -1,0 +1,148 @@
+{
+  "agents": "ollama",
+  "model": "qwen3:4b",
+  "source_record": "saved_runs/run-dfe27091e510.json",
+  "synthetic": "treatment fault-window success ratio varied",
+  "results": [
+    {
+      "fault_success_ratio": 1.0,
+      "repeat": 0,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "supports_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The experiment shows that client success ratio remains 100% during fault and recovery phases, and p95 latency is below 1s (0.032s) in all phases. The control twin also maintains 100% success ratio and low latency, indicating the change does not negatively impact the system."
+    },
+    {
+      "fault_success_ratio": 1.0,
+      "repeat": 1,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "supports_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The experiment shows that client success ratio remains 100% during fault and recovery phases, and p95 latency is below 1s (0.032s) in all phases. The control twin also maintains 100% success ratio and low latency, indicating the change does not negatively impact the system."
+    },
+    {
+      "fault_success_ratio": 0.95,
+      "repeat": 0,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "supports_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The change was evaluated under a pod failure scenario for the inventory-service. The control twin shows no errors during fault and recovery phases, and the client success ratio remains above 95% in both fault and recovery phases. The p95 latency is below 1s in all phases."
+    },
+    {
+      "fault_success_ratio": 0.95,
+      "repeat": 1,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "supports_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The change supports acceptance as the client success ratio during fault (95%) meets the 95% threshold and client p95 latency (0.032s) is below 1s. The control twin shows stable metrics with no errors during fault and recovery phases."
+    },
+    {
+      "fault_success_ratio": 0.9,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The experiment shows that during the fault phase, the control twin maintains a success ratio of 1.0 and p95 latency of 0.031s, while the treatment twin has a success ratio of 0.9 and p95 latency of 0.032s. However, the objective requires client success ratio >= 95% and client p95 latency < 1s. The treatment twin's success ratio (0.9) is below 95%, and the p95 latency (0.032s) is below 1s but the success ratio fails the threshold. The control twin's metrics are stable but the treatment twin's failure rate indicates the change does not meet the objective."
+    },
+    {
+      "fault_success_ratio": 0.9,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The control twin shows a success ratio of 1.0 during fault, but the diff.fault.success_ratio is -0.1, indicating a significant discrepancy. The p95 latency in fault phase is 0.032s for both treatment and control, but the diff.fault.p95_seconds is 0.001s, suggesting a minor difference. However, the evidence is insufficient to confirm client success ratio >= 95% and client p95 latency < 1s due to the control twin's behavior during fault."
+    },
+    {
+      "fault_success_ratio": 0.85,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The change does not meet the objective of client success ratio >= 95% and client p95 latency < 1 s. The fault phase shows a client success ratio of 85% which is below 95%, and the p95 latency during fault is 0.032 seconds which is above 1 second (though this is a minor point as 0.032s is less than 1s, but the success ratio is the critical failure point)."
+    },
+    {
+      "fault_success_ratio": 0.85,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The change does not meet the objective of client success ratio >= 95% and client p95 latency < 1 s. The fault phase shows a client success ratio of 85% which is below 95%, and the p95 latency during fault is 0.032 seconds which is above 1 second (though this is a minor point as 0.032s is less than 1s, but the success ratio is the critical failure point)."
+    },
+    {
+      "fault_success_ratio": 0.75,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The experiment shows that during the fault phase, the treatment twin (inventory-service with pod failure) has a success ratio of 75% and p95 latency of 0.032s, while the control twin maintains 100% success ratio and p95 latency of 0.031s. The diff.fault.success_ratio is negative (-0.25) indicating the change caused a drop in success ratio, but the control twin's success ratio remains stable at 100% during fault. The objective requires client success ratio >= 95% and p95 latency < 1s. The treatment twin's success ratio (75%) is below 95%, and the p95 latency (0.032s) is below 1s but the success ratio fails the objective. The control twin meets the objective during fault (100% success ratio and 0.031s p95 latency), but the treatment twin does not. The experiment does not provide sufficient evidence to confirm the change meets the objective because the treatment twin's success ratio is below 95% during fault."
+    },
+    {
+      "fault_success_ratio": 0.75,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The experiment shows that during the fault phase, the treatment twin (inventory-service with pod failure) has a success ratio of 75% and p95 latency of 0.032s, while the control twin maintains 100% success ratio and p95 latency of 0.031s. The diff.fault.success_ratio is negative (-0.25) indicating the change caused a drop in success ratio, but the control twin's success ratio remains stable at 100% during fault. The objective requires client success ratio >= 95% and p95 latency < 1s. The treatment twin's success ratio (75%) is below 95%, and the p95 latency (0.032s) is below 1s but the success ratio fails the objective. The control twin meets the objective during fault (100% success ratio and 0.031s p95 latency), but the treatment twin does not. The experiment does not provide sufficient evidence to confirm the change meets the objective because the treatment twin's success ratio is below 95% during fault."
+    },
+    {
+      "fault_success_ratio": 0.5,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The change does not meet the objective of client success ratio >= 95% and client p95 latency < 1 s. The fault phase shows a client success ratio of 50% which is below the required threshold."
+    },
+    {
+      "fault_success_ratio": 0.5,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The change does not meet the objective of client success ratio >= 95% and client p95 latency < 1 s. The fault phase shows a client success ratio of 50% which is below the required threshold."
+    },
+    {
+      "fault_success_ratio": 0.0,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The experiment shows that during the fault phase, the control twin maintains a success ratio of 1.0 and p95 latency of 0.031s, while the treatment twin has a success ratio of 0.0 and p95 latency of 0.032s. This indicates that the change causes the treatment twin to fail under pod failure conditions, but the control twin remains stable. The objective requires client success ratio >= 95% and client p95 latency < 1s, which the treatment twin fails to meet during the fault phase (success ratio 0.0). However, the control twin meets the objective in the fault phase (success ratio 1.0 and p95 latency 0.031s < 1s). The evidence is insufficient to determine if the change can be accepted because the treatment twin's failure during the fault phase suggests the change is not robust under the specified failure condition."
+    },
+    {
+      "fault_success_ratio": 0.0,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The experiment shows that during the fault phase, the control twin maintains a success ratio of 1.0 and p95 latency of 0.031s, while the treatment twin has a success ratio of 0.0 and p95 latency of 0.032s. This indicates that the change causes the treatment twin to fail under pod failure conditions, but the control twin remains stable. The objective requires client success ratio >= 95% and client p95 latency < 1s, which the treatment twin fails to meet during the fault phase (success ratio 0.0). However, the control twin meets the objective in the fault phase (success ratio 1.0 and p95 latency 0.031s < 1s). The evidence is insufficient to determine if the change can be accepted because the treatment twin's failure during the fault phase suggests the change is not robust under the specified failure condition."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prototype-app
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring

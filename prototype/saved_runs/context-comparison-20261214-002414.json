@@ -1,0 +1,806 @@
+{
+  "agents": "ollama",
+  "model": "qwen3:4b",
+  "results": [
+    {
+      "scenario": "inventory-replicas",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this scaling improves resilience, we should directly target the inventory-service pod failure since it's the component being scaled. Pricing-service is not directly affected by this change and earlier experiments likely already covered its behavior. The hypothesis focuses on the expected behavior of the inventory-service failure scenario to validate the scaling impact on client success and latency.",
+        "hypothesis": "If one inventory-service pod fails, the remaining replica will handle 95%+ of client requests with p95 latency under 1 second due to the scaling change.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this scaling improves resilience, we should target the inventory-service itself since it's the component being scaled. Pricing-service is not directly affected by this change as it's a separate component with no stated dependency. Earlier experiments likely tested single replica scenarios, so this experiment directly tests the impact of the new replica count on pod failure resilience.",
+        "hypothesis": "If inventory-service experiences a pod failure, the client success ratio will remain >=95% and p95 latency <1s due to the second replica handling the request.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this scaling resolves pod failure issues, we should target the component directly affected by the change. Since inventory-service is the only component with direct dependencies in the topology (order-api depends on both inventory-service and pricing-service), and earlier experiments likely covered pricing-service, inventory-service is the best target to validate if the new replicas prevent pod failures. Redundancy (2 replicas) is introduced here, so testing pod failure on inventory-service will confirm if the change improves resilience.",
+        "hypothesis": "If inventory-service pod failure occurs, the client success ratio will remain >=95% and p95 latency <1s due to the second replica handling traffic.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this scaling resolves pod failure issues, we should target the component directly affected by the change. Since inventory-service is the only component with direct dependencies in the topology (order-api depends on both inventory-service and pricing-service), and earlier experiments likely covered pricing-service, inventory-service is the best target to validate if the scaling improves resilience. Redundancy (two replicas) should mitigate pod failures, so testing inventory-service pod failure here directly tests the change's impact on the critical path.",
+        "hypothesis": "If inventory-service pod failure occurs, client success ratio will remain >=95% and p95 latency <1s due to the two replicas providing redundancy.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this change causes client failures, we need to target the component that is directly affected by the change. Since the change is specific to inventory-service, and the fault is pod-failure, targeting inventory-service allows us to observe if the new replica count causes instability. Pricing-service is not directly affected by this change (it has its own replicas and no dependency on inventory-service's scaling), so it's not the best target for this test. Earlier experiments would have covered pricing-service if they were testing other components, but this change is focused on inventory-service.",
+        "hypothesis": "If inventory-service experiences a pod failure, client success ratio will drop below 95% or client p95 latency will exceed 1 second due to the increased replica count causing instability.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this change causes client failures, we need to target the component that is directly affected by the change. Since the change is specific to inventory-service, and the fault is pod-failure, targeting inventory-service allows us to observe if the new replica count causes instability. Pricing-service is not directly affected by this change (it has its own replicas and no dependency on inventory-service's scaling), so it's not the best target for this test. Earlier experiments would have covered pricing-service if they were testing other components, but this change is only about inventory-service.",
+        "hypothesis": "If inventory-service experiences a pod failure, client success ratio will drop below 95% or client p95 latency will exceed 1 second due to the increased replica count causing instability.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this change causes client failures, we need to target the component that directly handles client requests. Since order-api depends on both inventory-service and pricing-service, but inventory-service is the one being scaled, causing pod failure here would directly impact client requests through the dependency chain. Pricing-service is not the target of the change and has no direct dependency on the scaled component, so it's less relevant for testing this specific change.",
+        "hypothesis": "If inventory-service pod fails, client success ratio will drop below 95% and p95 latency will exceed 1 second due to the dependency chain breaking the request flow.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this change causes client failures, we need to target the component that directly handles client requests. Since order-api depends on both inventory-service and pricing-service, but inventory-service is the one being scaled, causing pod failure here would directly impact client requests through the dependency chain. Pricing-service is not the target of the change and has no direct dependency on the scaled component, so it's less relevant for testing this specific change.",
+        "hypothesis": "If inventory-service pod fails, client success ratio will drop below 95% and p95 latency will exceed 1 second due to the dependency chain breaking the request flow.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this change causes client failures, we need to target the component that directly handles client requests. Since order-api depends on both inventory-service and pricing-service, but inventory-service is the one being scaled, causing pod failure here would directly impact client requests through the dependency chain. Pricing-service is not the target of the change and has no direct dependency on the scaled component, so inventory-service is the best target to test the change's impact on client success.",
+        "hypothesis": "If inventory-service pod fails, client success ratio will drop below 95% and p95 latency will exceed 1 second due to the dependency chain breaking the request flow.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service to two replicas. To test if this change causes client failures, we need to target the component that directly handles client requests. Since order-api depends on both inventory-service and pricing-service, but inventory-service is the one being scaled, causing pod failure here would directly impact client requests through the dependency chain. Pricing-service is not the target of the change and has no direct dependency on the scaled component, so inventory-service is the best target to test the change's impact on client success.",
+        "hypothesis": "If inventory-service pod fails, client success ratio will drop below 95% and p95 latency will exceed 1 second due to the dependency chain breaking the request flow.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service for order validation. Earlier experiments showed that pricing-service failures do not impact order validation latency. Since the change is to order validation logic, inventory-service is the critical dependency that must remain functional to meet the 95% client success ratio and 1s p95 latency objective.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders, causing client success ratio to drop below 95% and p95 latency to exceed 1s.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service for order validation. Earlier experiments showed that pricing-service failures do not impact order validation latency. Since the change is to order validation logic, testing inventory-service pod failure is the most direct way to isolate if the new validation logic fails when inventory-service is unavailable.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Since the change is to order-api's validation logic, testing inventory-service pod failure first targets the most critical dependency that could cause order validation failures. Pricing-service is less likely to be the primary failure point for order validation as it handles pricing, not inventory checks. Earlier experiments likely covered pricing-service failures, so inventory-service is the optimal target to isolate the impact of the order-api change on its core dependency.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1s due to the updated validation logic.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Since the change is to order-api's validation logic, testing inventory-service pod failure first targets the most critical dependency that could cause order validation failures. Pricing-service is less likely to be the primary failure point for order validation as it handles pricing, not inventory checks. Earlier experiments likely covered pricing-service failures, so inventory-service is the optimal target to isolate the impact of the order-api change on its core dependency.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1s, indicating the order-api's new validation logic depends on inventory-service.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 1 replica, which is the minimum for testing pod failure impact. Pricing-service has 1 replica but inventory-service is the first dependency in the topology, making it the critical path for order validation. Earlier experiments likely tested pricing-service due to its later dependency, so testing inventory-service isolates the order validation logic's immediate failure impact.",
+        "hypothesis": "If inventory-service pod fails, the order-api will fail to validate orders with a client success ratio < 95% and p95 latency > 1s due to the direct dependency chain.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 1 replica, which is the minimum for testing pod failure impact. Pricing-service has the same replica count, but inventory-service is the first dependency in the topology, making it the critical path for order validation. Earlier experiments likely tested pricing-service due to its later dependency, so targeting inventory-service isolates the order validation logic's immediate failure point.",
+        "hypothesis": "If inventory-service pod fails, the order-api will fail to validate orders with a client success ratio < 95% and p95 latency > 1s due to the direct dependency on inventory-service for order validation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Given order-api has only 1 replica and the change is to order-api's image, failing inventory-service would most directly test if the new order validation logic handles dependencies correctly without introducing cascading failures. Earlier telemetry shows no errors in both services, so this target isolates the dependency impact without overlapping with previous tests.",
+        "hypothesis": "If inventory-service pods fail for 1 second, order-api will maintain a client success ratio >= 95% and p95 latency < 1s due to the new order validation logic handling dependencies gracefully.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Given order-api has only 1 replica and the change is to order-api's image, inventory-service is the most critical dependency to test for pod failure. Earlier telemetry shows no errors in both services, so targeting inventory-service will isolate the impact of the order-api change without affecting pricing-service (which has no direct dependency on order-api in the topology).",
+        "hypothesis": "If inventory-service pod fails, order-api will experience 100% client errors within 1 second due to dependency timeout.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change updates order-api to use order-v2, which depends on inventory-service and pricing-service. Earlier experiments with inventory-service showed consistent support for acceptance (3 successful tests). Pricing-service has not been tested yet, so targeting inventory-service first ensures we validate the most critical dependency before introducing new risks with pricing-service. The order-api has only 1 replica, so a single pod failure in inventory-service would directly impact the order-api's ability to complete orders, testing the change's resilience against dependency failures.",
+        "hypothesis": "If inventory-service pod fails, order-api will fail to validate orders with a client success ratio < 95% and p95 latency > 1s within 10 seconds.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change updates order-api to use order-v2, which depends on inventory-service and pricing-service. Earlier experiments with inventory-service showed consistent support for acceptance (3 successful tests). Pricing-service has not been tested yet, so targeting inventory-service first ensures we validate the most critical dependency before introducing new risks with pricing-service. The order-api has only 1 replica, so a single pod failure in inventory-service would directly impact the order-api's ability to complete orders, testing the change's resilience against dependency failures.",
+        "hypothesis": "If inventory-service pod fails, order-api will fail to validate orders with a client success ratio < 95% and p95 latency > 1s within 10 seconds.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service for order validation. Earlier experiments showed that pricing-service failures do not impact order validation latency. Since the change is to order validation logic, testing inventory-service pod failure is the most direct way to isolate if the new validation logic fails when inventory-service is unavailable.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service for order validation. Earlier experiments showed that pricing-service failures do not impact order validation latency. Since the change is to order validation logic, testing inventory-service pod failure is the most direct way to isolate if the new validation logic fails when inventory-service is unavailable.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Since the change is to order-api's validation logic, testing inventory-service pod failure first targets the most critical dependency that could cause order validation failures. Pricing-service is less likely to be the primary failure point for order validation as it handles pricing, not inventory checks. Earlier experiments likely covered pricing-service failures, so inventory-service is the optimal target to isolate the impact of the order-api change on its core dependency.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1s, indicating the order-api's new validation logic depends on inventory-service.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Since the change is to order-api's validation logic, testing inventory-service pod failure first targets the most critical dependency that could cause order validation failures. Pricing-service is less likely to be the primary failure point for order validation as it handles pricing, not inventory checks. Earlier experiments likely covered pricing-service failures, so inventory-service is the optimal target to isolate the impact of the order-api change on its core dependency.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1s, indicating the order-api's new validation logic depends on inventory-service.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Since order-api has only 1 replica, failing inventory-service would cause immediate client failures if the change in order-api's validation logic is not resilient to inventory-service failures. Pricing-service has no observed errors in earlier experiments, and the change is specific to order-api's validation logic which interacts with inventory-service for order validation. Failing inventory-service tests if the new order-api version can handle dependency failures without degrading client success ratio below 95% or increasing p95 latency beyond 1s.",
+        "hypothesis": "If inventory-service pods fail, the order-api will maintain client success ratio >= 95% and p95 latency < 1s due to the new validation logic handling inventory-service failures gracefully.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 1 replica, which is the minimum for testing pod failure impact. Pricing-service has the same replica count, but inventory-service is the first dependency in the topology, making it the critical path for order validation. Earlier experiments likely tested pricing-service due to its later dependency, so testing inventory-service isolates the order validation logic's dependency chain.",
+        "hypothesis": "If inventory-service pod fails, the order-api will fail to validate orders with a client success ratio < 95% and p95 latency > 1s due to the direct dependency chain.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on both inventory-service and pricing-service. Inventory-service has 0 errors in telemetry, while pricing-service has 1 error. Since the change is to order-api's validation logic, testing inventory-service (which has no observed errors) is more critical as it's the only service with no errors and has direct dependency. Pricing-service already shows an error, so it's less likely to be the primary failure point for the change.",
+        "hypothesis": "If order-api experiences pod failure on inventory-service, the client success ratio will drop below 95% and p95 latency will exceed 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on both inventory-service and pricing-service. Inventory-service has 0 errors in telemetry, while pricing-service has 1 error. Since the change is to order-api's validation logic, testing inventory-service (which has no observed errors) is more critical as it's the only service with no errors and has direct dependency. Pricing-service already shows an error, so it's less likely to be the primary failure point for the change.",
+        "hypothesis": "If inventory-service pods fail, the order-api will experience a client success ratio drop below 95% and p95 latency exceeding 1 second due to dependency failure.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on both inventory-service and pricing-service. Inventory-service has 0 errors in telemetry, while pricing-service has 1 error. Since the change is to order-api's validation logic, testing inventory-service (which has no errors) is more critical as it's the only service with no observed errors. Pricing-service already shows an error, so it's less likely to be the primary failure point for the new validation logic.",
+        "hypothesis": "If the inventory-service pod fails, the order-api will experience a client success ratio drop below 95% and p95 latency exceeding 1 second due to the dependency on inventory-service for order validation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on both inventory-service and pricing-service. Inventory-service has 0 errors in telemetry, while pricing-service has 1 error. Since the change is to order-api's validation logic, testing inventory-service (which has no errors) is more critical as it's the only service with no observed errors. Pricing-service already shows an error, so it's less likely to be the primary failure point for the new validation logic.",
+        "hypothesis": "If the inventory-service pod fails, the order-api will experience a client success ratio drop below 95% and p95 latency exceeding 1 second due to the dependency on inventory-service for order validation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service for order validation. Earlier experiments showed that pricing-service failures do not impact order validation latency. Since the change is to order validation logic, testing inventory-service pod failure is the most direct way to isolate if the new validation logic fails when inventory-service is unavailable.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service for order validation. Earlier experiments showed that pricing-service failures do not impact order validation latency. Since the change is to order validation logic, testing inventory-service pod failure is the most direct way to isolate if the new validation logic fails when inventory-service is unavailable.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Since the change is to order-api's validation logic, testing inventory-service pod failure first targets the most critical dependency that could cause order validation failures. Pricing-service is less likely to be the primary failure point for order validation as it handles pricing, not inventory checks. Earlier experiments likely covered pricing-service failures, so inventory-service is the optimal target to isolate the impact of the order-api change on its core dependency.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1s, indicating the order-api's new validation logic depends on inventory-service.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Since the change is to order-api's validation logic, testing inventory-service pod failure first targets the most critical dependency that could cause order validation failures. Pricing-service is less likely to be the primary failure point for order validation as it handles pricing, not inventory checks. Earlier experiments likely covered pricing-service failures, so inventory-service is the optimal target to isolate the impact of the order-api change on its core dependency.",
+        "hypothesis": "If inventory-service pods fail, the order-api will fail to validate orders with a client success ratio below 95% and p95 latency exceeding 1s, indicating the order-api's new validation logic depends on inventory-service.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 2 replicas providing redundancy, while pricing-service has only 1 replica. Since the order-api's client success ratio and latency objectives require high availability, testing pod failure on the more redundant service (inventory-service) first ensures that the change in order-api's validation logic doesn't cause cascading failures when the less redundant pricing-service fails. Earlier experiments would have covered pricing-service failure due to its single replica, so targeting inventory-service tests the change's resilience against higher redundancy levels.",
+        "hypothesis": "If inventory-service pods fail, the order-api will maintain a client success ratio >= 95% and p95 latency < 1s due to the 2 replicas of inventory-service providing sufficient redundancy for the order validation logic change.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 2 replicas providing redundancy, while pricing-service has only 1 replica. Since the order-api's client success ratio and latency objectives require high availability, testing pod failure on the more redundant service (inventory-service) first ensures that the change doesn't break the system when one pod fails, as the other replica can handle requests. Pricing-service's single replica would be more critical to test later if the initial test passes.",
+        "hypothesis": "If inventory-service pod failure occurs, the order-api will maintain client success ratio >= 95% and p95 latency < 1s due to the 2 replicas of inventory-service providing sufficient redundancy for the order validation change.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on both inventory-service and pricing-service. Inventory-service has 2 replicas providing redundancy, while pricing-service has only 1 replica. Earlier telemetry shows no errors in either service, but the change to order-api uses a new image (order-v2) that may have dependencies on inventory-service. Testing pod failure on inventory-service (with higher redundancy) is more likely to reveal issues without affecting client success ratios significantly, as pricing-service's single replica could cause immediate client failures if failed.",
+        "hypothesis": "If inventory-service pods fail, the order-api will maintain client success ratio >= 95% and p95 latency < 1s due to the 2 replica redundancy in inventory-service.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 2 replicas providing redundancy, while pricing-service has only 1 replica. Earlier telemetry shows no errors in either service, but the change affects order-api which requires both services. Testing inventory-service failure first targets the more resilient component to isolate the impact of the change on client success ratio and latency.",
+        "hypothesis": "If inventory-service pod fails, the client success ratio will drop below 95% and p95 latency will exceed 1 second due to the order-api's dependency on inventory-service.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 2 replicas providing redundancy, while pricing-service has only 1 replica. Earlier experiments show pricing-service is more critical as it has fewer replicas and no redundancy, making it a higher risk target for pod failure. Testing inventory-service first ensures we validate the change's impact on the more resilient component before assessing the critical pricing-service.",
+        "hypothesis": "If inventory-service pods fail, the order-api will maintain a client success ratio >= 95% and p95 latency < 1s due to pricing-service's single replica acting as a fallback.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api depends directly on inventory-service and pricing-service. Inventory-service has 2 replicas providing redundancy, while pricing-service has only 1 replica. Earlier experiments show pricing-service is more critical as it has fewer replicas and no redundancy, making it a higher risk target for pod failure. Testing inventory-service first ensures we validate the change's impact on the more resilient component before assessing the critical pricing-service.",
+        "hypothesis": "If inventory-service pods fail, the order-api will maintain a client success ratio >= 95% and p95 latency < 1s due to pricing-service's single replica acting as a fallback.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change updates the pricing-service image to v2. Testing the pricing-service itself directly tests the impact of the image change on the component that handles pricing calculations. Since the fault is pod-failure, targeting the pricing-service pod ensures we observe if the new image causes failures in the component that directly processes pricing. Inventory-service is a potential dependency but earlier experiments likely covered its stability, and the change is specific to pricing-service.",
+        "hypothesis": "If the pricing-service pod fails, the client success ratio will drop below 95% and client p95 latency will exceed 1 second due to the pricing calculation failure.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change updates the pricing-service image to v2. Testing the pricing-service itself directly tests the impact of the image change on the component that handles pricing calculations. Since the fault is pod-failure, targeting the pricing-service pod ensures we observe if the new image causes failures in the component that directly processes pricing. Inventory-service is a potential dependency but the change is specific to pricing-service, so testing the pricing-service pod isolates the effect of the image change without introducing external dependencies.",
+        "hypothesis": "If the pricing-service pod fails due to the new image, the client success ratio will drop below 95% and p95 latency will exceed 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the direct target of the change (image updated to v2) and has no redundancy. The inventory-service is downstream but not directly affected by the pricing-service change. Earlier experiments would have covered inventory-service failures since it's not the changed component. Pod failure on pricing-service directly tests if the new pricing-v2 image works without downstream impact.",
+        "hypothesis": "If the pricing-service pod fails, client success ratio remains >=95% and p95 latency <1s due to the pricing-service being the only component with the new image and no redundancy.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the direct target of the change (image updated to v2) and has no redundancy. The inventory-service is downstream but not directly affected by the pricing-service change. Earlier experiments would have tested inventory-service failures, so testing pricing-service pod failure directly validates the change's impact on the component itself.",
+        "hypothesis": "If the pricing-service pod fails, client success ratio will drop below 95% and p95 latency will exceed 1s due to the pricing calculation dependency.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the direct dependency of the order-api and the change is to its image. Since the change is to pricing-service's image, testing its pod failure directly isolates the impact of the new image without affecting other services. The inventory-service has no direct dependency on the order-api in this topology, so it's less relevant for testing the pricing change. The pricing-service has only one replica, so a single pod failure would be the most direct test of the change's stability.",
+        "hypothesis": "If the pricing-service pod fails, the order-api will fail to complete pricing calculations within 1 second with a client success ratio of at least 95%.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the direct dependency of the order-api and the change is to its image. Since the change is to pricing-service's image, testing its pod failure directly tests the impact of the new image on the client. The order-api depends on pricing-service, so if pricing-service fails, the order-api will fail, which directly impacts client success. Inventory-service has no direct dependency on the order-api in the topology (it's a separate service), so testing inventory-service would not test the change's impact on the client. The change is specific to pricing-service, so targeting pricing-service is the most direct test for the change.",
+        "hypothesis": "If the pricing-service pod fails, the order-api client success ratio will drop below 95% and client p95 latency will exceed 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the only component with a changed image (v1 -> v2) and has direct dependency on the order-api. Since the order-api depends on both inventory-service and pricing-service, and the pricing-service has a single replica, failing its pod would directly test the change's impact on the client success ratio and latency. Earlier experiments likely covered inventory-service as it's a stable component with no changes, so targeting pricing-service isolates the new image's effect.",
+        "hypothesis": "If the pricing-service pod fails, the client success ratio will drop below 95% and p95 latency will exceed 1 second due to the new pricing-v2 image's instability.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the only component with a changed image (v1 -> v2) and has direct dependency on the order-api. Since the order-api depends on both inventory-service and pricing-service, and the pricing-service has a single replica, failing its pod would directly test the change's impact on the client success ratio and latency. Earlier experiments likely covered inventory-service as it's a stable component with no changes, so targeting pricing-service isolates the new image's effect.",
+        "hypothesis": "If the pricing-service pod fails, the client success ratio will drop below 95% and p95 latency will exceed 1 second due to the new pricing-v2 image's instability.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the only component with a changed image (v1 -> v2) and has direct dependency on the order-api. Since the order-api depends on both inventory-service and pricing-service, and the pricing-service has a single replica, failing its pod would directly test if the new pricing-v2 image handles failures without impacting client success ratios or latency. Earlier experiments cover inventory-service, but pricing-service's change is critical for the objective.",
+        "hypothesis": "If the pricing-service pod fails, the client success ratio will remain >=95% and p95 latency <1s due to the order-api's dependency timeout of 1.0s allowing recovery.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The pricing-service is the only component with a changed image (v1 -> v2) and has direct dependency on the order-api. Since the order-api depends on both inventory-service and pricing-service, and the pricing-service has a single replica, failing its pod would directly test the impact of the new pricing logic on the client. Earlier experiments cover no history, so this is the first test. The pricing-service's single replica means failure would be critical and observable without redundancy masking the issue.",
+        "hypothesis": "If the pricing-service pod fails, the order-api will experience a client success ratio drop below 95% and p95 latency exceeding 1 second within the 10-second window.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    }
+  ]
+}

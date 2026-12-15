@@ -1,0 +1,65 @@
+{
+  "name": "inventory-replicas",
+  "description": "Change names the affected service; no further state needed.",
+  "change": {
+    "type": "infrastructure",
+    "component": "inventory-service",
+    "description": "Scale inventory-service to two replicas.",
+    "replicas": 2
+  },
+  "reference_config": {
+    "order-api": {
+      "image": "localhost/chaos-sample:v1",
+      "replicas": 1,
+      "resources": {
+        "cpu_request": "50m",
+        "memory_request": "128Mi",
+        "memory_limit": "256Mi"
+      },
+      "dependency_timeout_seconds": 1.0
+    },
+    "inventory-service": {
+      "image": "localhost/chaos-sample:v1",
+      "replicas": 1,
+      "resources": {
+        "cpu_request": "50m",
+        "memory_request": "128Mi",
+        "memory_limit": "256Mi"
+      }
+    },
+    "pricing-service": {
+      "image": "localhost/chaos-sample:v1",
+      "replicas": 1,
+      "resources": {
+        "cpu_request": "50m",
+        "memory_request": "128Mi",
+        "memory_limit": "256Mi"
+      }
+    }
+  },
+  "telemetry": {
+    "window_seconds": 10,
+    "client": {
+      "success_ratio": 1.0,
+      "p95_seconds": 0.03
+    },
+    "services": {
+      "order-api": {
+        "requests": 20,
+        "errors": 0
+      },
+      "inventory-service": {
+        "requests": 20,
+        "errors": 0
+      },
+      "pricing-service": {
+        "requests": 20,
+        "errors": 0
+      }
+    }
+  },
+  "history": [],
+  "expected_targets": [
+    "inventory-service"
+  ]
+}

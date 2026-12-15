@@ -1,0 +1,148 @@
+{
+  "agents": "ollama",
+  "model": "gemma2:latest",
+  "source_record": "saved_runs/run-dfe27091e510.json",
+  "synthetic": "treatment fault-window success ratio varied",
+  "results": [
+    {
+      "fault_success_ratio": 1.0,
+      "repeat": 0,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The control twin already meets the objective in both 'before' and 'fault' phases.  We cannot determine if the change impacts client success ratio or latency."
+    },
+    {
+      "fault_success_ratio": 1.0,
+      "repeat": 1,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The control twin also experiences a success ratio of 1.0 and p95 latency of 0.031s during the fault phase, making it difficult to isolate the impact of the change."
+    },
+    {
+      "fault_success_ratio": 0.95,
+      "repeat": 0,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "While the client success ratio remains above 95% during the fault, the p95 latency increases by 0.001 seconds compared to the control twin. This suggests that the added replica does not fully mitigate the performance impact of a pod failure."
+    },
+    {
+      "fault_success_ratio": 0.95,
+      "repeat": 1,
+      "reference": "supports_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "While the client success ratio remains above 95% during the fault, the p95 latency increases by 0.001 seconds compared to the control twin. This suggests that the added replica does not fully mitigate the performance impact of a pod failure."
+    },
+    {
+      "fault_success_ratio": 0.9,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "While the client success ratio in the 'fault' phase is still above 90%, it is a significant drop from the 'before' and 'recovery' phases.  The p95 latency also increased during the 'fault' phase, though not exceeding the objective of 1 second. However, the control twin did not experience any issues during the 'fault' phase, making it difficult to isolate the impact of the change."
+    },
+    {
+      "fault_success_ratio": 0.9,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "While the client success ratio in the 'fault' phase is still above 90%, it is a significant drop from both the 'before' and 'recovery' phases.  The p95 latency increase is small but noticeable. However, the control twin also shows no errors during the 'fault' phase, making it difficult to isolate the impact of the change."
+    },
+    {
+      "fault_success_ratio": 0.85,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The client success ratio dropped from 1.0 in the before phase to 0.85 during the fault phase, failing to meet the objective of >= 95%.  While the p95 latency only increased slightly, the significant decrease in success ratio indicates the change negatively impacts system reliability."
+    },
+    {
+      "fault_success_ratio": 0.85,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The client success ratio dropped from 1.0 in the before phase to 0.85 during the fault phase, failing to meet the objective of >= 95%.  While the p95 latency only increased slightly, the significant decrease in success ratio indicates the change negatively impacts system reliability."
+    },
+    {
+      "fault_success_ratio": 0.75,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The client success ratio dropped to 75% during the fault phase, failing to meet the objective of >= 95%. While the p95 latency only increased slightly, the significant decrease in success rate indicates the change may not be robust enough to handle pod failures."
+    },
+    {
+      "fault_success_ratio": 0.75,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The client success ratio dropped to 75% during the fault phase, failing to meet the objective of >= 95%.  While the p95 latency only increased slightly, this drop in success rate indicates the proposed change does not adequately handle pod failures."
+    },
+    {
+      "fault_success_ratio": 0.5,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The client success ratio dropped to 50% during the fault phase, failing to meet the objective of >= 95%.  While latency remained within acceptable bounds, the significant decrease in success rate indicates the change may not be robust enough to handle pod failures."
+    },
+    {
+      "fault_success_ratio": 0.5,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "does_not_support_acceptance",
+      "agrees_with_reference": true,
+      "error": null,
+      "rationale": "The client success ratio drops to 50% during the fault phase, failing to meet the objective of >= 95%.  While latency remains acceptable, the significant decrease in success rate indicates the change does not adequately handle pod failures."
+    },
+    {
+      "fault_success_ratio": 0.0,
+      "repeat": 0,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The fault phase shows a client success ratio of 0% and an increased p95 latency. However, the control twin also experienced no errors during the fault phase. This suggests that the change may not be the sole cause of the observed issues."
+    },
+    {
+      "fault_success_ratio": 0.0,
+      "repeat": 1,
+      "reference": "does_not_support_acceptance",
+      "valid": true,
+      "agent": "inconclusive",
+      "agrees_with_reference": false,
+      "error": null,
+      "rationale": "The fault phase shows a complete failure of the client success ratio in the treatment group, while the control group maintains a 100% success ratio. This suggests that the change may be negatively impacting system stability. However, further investigation is needed to determine the root cause of the failure and whether it can be mitigated."
+    }
+  ]
+}

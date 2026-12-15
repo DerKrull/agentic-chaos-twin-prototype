@@ -1,0 +1,1178 @@
+{
+  "run_id": "run-953432d154c1",
+  "started_at": "2026-12-14T00:56:06.327490+00:00",
+  "state": "complete",
+  "change": {
+    "type": "infrastructure",
+    "component": "inventory-service",
+    "description": "Evaluate a second inventory replica under a pod failure.",
+    "replicas": 2
+  },
+  "agents": {
+    "mode": "openrouter",
+    "model": "anthropic/claude-sonnet-4.5",
+    "hosted": true,
+    "context_level": 4
+  },
+  "protocol": {
+    "window_seconds": 10,
+    "requests_per_second": 2,
+    "objective": "client success ratio >= 95% and client p95 latency < 1 s"
+  },
+  "control": {
+    "names": {
+      "order-api": "run-953432d154c1-ctrl-order-api",
+      "inventory-service": "run-953432d154c1-ctrl-inventory-service",
+      "pricing-service": "run-953432d154c1-ctrl-pricing-service"
+    },
+    "config": {
+      "order-api": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 1,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        },
+        "dependency_timeout_seconds": 1.0
+      },
+      "inventory-service": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 2,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        }
+      },
+      "pricing-service": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 1,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        }
+      }
+    },
+    "samples": {
+      "before": [
+        {
+          "started_at": "2026-12-14T00:56:23.545659+00:00",
+          "status": 200,
+          "duration_seconds": 0.008081
+        },
+        {
+          "started_at": "2026-12-14T00:56:24.045571+00:00",
+          "status": 200,
+          "duration_seconds": 0.013617
+        },
+        {
+          "started_at": "2026-12-14T00:56:24.545474+00:00",
+          "status": 200,
+          "duration_seconds": 0.009393
+        },
+        {
+          "started_at": "2026-12-14T00:56:25.045540+00:00",
+          "status": 200,
+          "duration_seconds": 0.028695
+        },
+        {
+          "started_at": "2026-12-14T00:56:25.545683+00:00",
+          "status": 200,
+          "duration_seconds": 0.036134
+        },
+        {
+          "started_at": "2026-12-14T00:56:26.045674+00:00",
+          "status": 200,
+          "duration_seconds": 0.023678
+        },
+        {
+          "started_at": "2026-12-14T00:56:26.545464+00:00",
+          "status": 200,
+          "duration_seconds": 0.009271
+        },
+        {
+          "started_at": "2026-12-14T00:56:27.045543+00:00",
+          "status": 200,
+          "duration_seconds": 0.013559
+        },
+        {
+          "started_at": "2026-12-14T00:56:27.545462+00:00",
+          "status": 200,
+          "duration_seconds": 0.010685
+        },
+        {
+          "started_at": "2026-12-14T00:56:28.045696+00:00",
+          "status": 200,
+          "duration_seconds": 0.032146
+        },
+        {
+          "started_at": "2026-12-14T00:56:28.545886+00:00",
+          "status": 200,
+          "duration_seconds": 0.020401
+        },
+        {
+          "started_at": "2026-12-14T00:56:29.045479+00:00",
+          "status": 200,
+          "duration_seconds": 0.009302
+        },
+        {
+          "started_at": "2026-12-14T00:56:29.546761+00:00",
+          "status": 200,
+          "duration_seconds": 0.032054
+        },
+        {
+          "started_at": "2026-12-14T00:56:30.045500+00:00",
+          "status": 200,
+          "duration_seconds": 0.009522
+        },
+        {
+          "started_at": "2026-12-14T00:56:30.545650+00:00",
+          "status": 200,
+          "duration_seconds": 0.020775
+        },
+        {
+          "started_at": "2026-12-14T00:56:31.045623+00:00",
+          "status": 200,
+          "duration_seconds": 0.022451
+        },
+        {
+          "started_at": "2026-12-14T00:56:31.545774+00:00",
+          "status": 200,
+          "duration_seconds": 0.024735
+        },
+        {
+          "started_at": "2026-12-14T00:56:32.045474+00:00",
+          "status": 200,
+          "duration_seconds": 0.009194
+        },
+        {
+          "started_at": "2026-12-14T00:56:32.545567+00:00",
+          "status": 200,
+          "duration_seconds": 0.015723
+        },
+        {
+          "started_at": "2026-12-14T00:56:33.045511+00:00",
+          "status": 200,
+          "duration_seconds": 0.008329
+        }
+      ],
+      "fault": [
+        {
+          "started_at": "2026-12-14T00:56:43.823447+00:00",
+          "status": 200,
+          "duration_seconds": 0.007703
+        },
+        {
+          "started_at": "2026-12-14T00:56:44.323638+00:00",
+          "status": 200,
+          "duration_seconds": 0.013949
+        },
+        {
+          "started_at": "2026-12-14T00:56:44.823311+00:00",
+          "status": 200,
+          "duration_seconds": 0.00891
+        },
+        {
+          "started_at": "2026-12-14T00:56:45.323483+00:00",
+          "status": 200,
+          "duration_seconds": 0.008568
+        },
+        {
+          "started_at": "2026-12-14T00:56:45.823362+00:00",
+          "status": 200,
+          "duration_seconds": 0.008427
+        },
+        {
+          "started_at": "2026-12-14T00:56:46.323349+00:00",
+          "status": 200,
+          "duration_seconds": 0.008787
+        },
+        {
+          "started_at": "2026-12-14T00:56:46.823289+00:00",
+          "status": 200,
+          "duration_seconds": 0.008884
+        },
+        {
+          "started_at": "2026-12-14T00:56:47.323370+00:00",
+          "status": 200,
+          "duration_seconds": 0.014593
+        },
+        {
+          "started_at": "2026-12-14T00:56:47.823366+00:00",
+          "status": 200,
+          "duration_seconds": 0.012453
+        },
+        {
+          "started_at": "2026-12-14T00:56:48.323283+00:00",
+          "status": 200,
+          "duration_seconds": 0.008112
+        },
+        {
+          "started_at": "2026-12-14T00:56:48.823341+00:00",
+          "status": 200,
+          "duration_seconds": 0.012583
+        },
+        {
+          "started_at": "2026-12-14T00:56:49.323953+00:00",
+          "status": 200,
+          "duration_seconds": 0.01826
+        },
+        {
+          "started_at": "2026-12-14T00:56:49.823663+00:00",
+          "status": 200,
+          "duration_seconds": 0.020777
+        },
+        {
+          "started_at": "2026-12-14T00:56:50.323819+00:00",
+          "status": 200,
+          "duration_seconds": 0.014427
+        },
+        {
+          "started_at": "2026-12-14T00:56:50.823792+00:00",
+          "status": 200,
+          "duration_seconds": 0.017451
+        },
+        {
+          "started_at": "2026-12-14T00:56:51.325511+00:00",
+          "status": 200,
+          "duration_seconds": 0.02468
+        },
+        {
+          "started_at": "2026-12-14T00:56:51.823696+00:00",
+          "status": 200,
+          "duration_seconds": 0.011113
+        },
+        {
+          "started_at": "2026-12-14T00:56:52.325392+00:00",
+          "status": 200,
+          "duration_seconds": 0.03921
+        },
+        {
+          "started_at": "2026-12-14T00:56:52.823378+00:00",
+          "status": 200,
+          "duration_seconds": 0.026379
+        },
+        {
+          "started_at": "2026-12-14T00:56:53.324568+00:00",
+          "status": 200,
+          "duration_seconds": 0.016889
+        }
+      ],
+      "recovery": [
+        {
+          "started_at": "2026-12-14T00:57:01.157633+00:00",
+          "status": 200,
+          "duration_seconds": 0.008342
+        },
+        {
+          "started_at": "2026-12-14T00:57:01.657744+00:00",
+          "status": 200,
+          "duration_seconds": 0.019647
+        },
+        {
+          "started_at": "2026-12-14T00:57:02.157509+00:00",
+          "status": 200,
+          "duration_seconds": 0.007942
+        },
+        {
+          "started_at": "2026-12-14T00:57:02.657554+00:00",
+          "status": 200,
+          "duration_seconds": 0.00946
+        },
+        {
+          "started_at": "2026-12-14T00:57:03.157671+00:00",
+          "status": 200,
+          "duration_seconds": 0.018215
+        },
+        {
+          "started_at": "2026-12-14T00:57:03.657597+00:00",
+          "status": 200,
+          "duration_seconds": 0.02387
+        },
+        {
+          "started_at": "2026-12-14T00:57:04.159553+00:00",
+          "status": 200,
+          "duration_seconds": 0.017603
+        },
+        {
+          "started_at": "2026-12-14T00:57:04.657564+00:00",
+          "status": 200,
+          "duration_seconds": 0.015871
+        },
+        {
+          "started_at": "2026-12-14T00:57:05.157575+00:00",
+          "status": 200,
+          "duration_seconds": 0.020832
+        },
+        {
+          "started_at": "2026-12-14T00:57:05.657517+00:00",
+          "status": 200,
+          "duration_seconds": 0.014388
+        },
+        {
+          "started_at": "2026-12-14T00:57:06.157654+00:00",
+          "status": 200,
+          "duration_seconds": 0.035952
+        },
+        {
+          "started_at": "2026-12-14T00:57:06.657556+00:00",
+          "status": 200,
+          "duration_seconds": 0.017915
+        },
+        {
+          "started_at": "2026-12-14T00:57:07.157529+00:00",
+          "status": 200,
+          "duration_seconds": 0.015767
+        },
+        {
+          "started_at": "2026-12-14T00:57:07.657548+00:00",
+          "status": 200,
+          "duration_seconds": 0.022282
+        },
+        {
+          "started_at": "2026-12-14T00:57:08.157766+00:00",
+          "status": 200,
+          "duration_seconds": 0.016021
+        },
+        {
+          "started_at": "2026-12-14T00:57:08.657547+00:00",
+          "status": 200,
+          "duration_seconds": 0.008569
+        },
+        {
+          "started_at": "2026-12-14T00:57:09.157666+00:00",
+          "status": 200,
+          "duration_seconds": 0.024793
+        },
+        {
+          "started_at": "2026-12-14T00:57:09.657511+00:00",
+          "status": 200,
+          "duration_seconds": 0.018259
+        },
+        {
+          "started_at": "2026-12-14T00:57:10.157535+00:00",
+          "status": 200,
+          "duration_seconds": 0.016832
+        },
+        {
+          "started_at": "2026-12-14T00:57:10.657671+00:00",
+          "status": 200,
+          "duration_seconds": 0.016243
+        }
+      ]
+    },
+    "telemetry": {
+      "before": {
+        "order-api": {
+          "requests": 22.4,
+          "errors": 0.0
+        },
+        "inventory-service": {
+          "requests": 25.6,
+          "errors": 0.0
+        },
+        "pricing-service": {
+          "requests": 19.2,
+          "errors": 0.0
+        }
+      },
+      "fault": {
+        "order-api": {
+          "requests": 22.4,
+          "errors": 0.0
+        },
+        "inventory-service": {
+          "requests": 27.2,
+          "errors": 0.0
+        },
+        "pricing-service": {
+          "requests": 19.2,
+          "errors": 0.0
+        }
+      },
+      "recovery": {
+        "order-api": {
+          "requests": 20.3,
+          "errors": 0.0
+        },
+        "inventory-service": {
+          "requests": 18.7,
+          "errors": 0.0
+        },
+        "pricing-service": {
+          "requests": 27.2,
+          "errors": 0.0
+        }
+      }
+    },
+    "deployed_pods": [
+      {
+        "name": "run-953432d154c1-ctrl-inventory-service-5cdbf874fb-j4hdw",
+        "uid": "27999185-f348-45ba-96dd-3eab91cedc62",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      },
+      {
+        "name": "run-953432d154c1-ctrl-inventory-service-5cdbf874fb-qvlkg",
+        "uid": "5fdd62b1-e673-48cd-8531-0661689e7811",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      },
+      {
+        "name": "run-953432d154c1-ctrl-order-api-68b6c786f4-r285h",
+        "uid": "d31b4a08-c666-4d25-a4f2-0b3e95037b1c",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      },
+      {
+        "name": "run-953432d154c1-ctrl-pricing-service-f78d9cc46-zp4wn",
+        "uid": "90156854-c8aa-4bbb-8b6a-3afb1a33ebb8",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      }
+    ],
+    "warmup": [
+      {
+        "started_at": "2026-12-14T00:56:21.419807+00:00",
+        "status": 200,
+        "duration_seconds": 0.021942
+      },
+      {
+        "started_at": "2026-12-14T00:56:21.941928+00:00",
+        "status": 200,
+        "duration_seconds": 0.02182
+      },
+      {
+        "started_at": "2026-12-14T00:56:22.463986+00:00",
+        "status": 200,
+        "duration_seconds": 0.022002
+      }
+    ]
+  },
+  "treatment": {
+    "names": {
+      "order-api": "run-953432d154c1-trt-order-api",
+      "inventory-service": "run-953432d154c1-trt-inventory-service",
+      "pricing-service": "run-953432d154c1-trt-pricing-service"
+    },
+    "config": {
+      "order-api": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 1,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        },
+        "dependency_timeout_seconds": 1.0
+      },
+      "inventory-service": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 2,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        }
+      },
+      "pricing-service": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 1,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        }
+      }
+    },
+    "samples": {
+      "before": [
+        {
+          "started_at": "2026-12-14T00:56:23.545970+00:00",
+          "status": 200,
+          "duration_seconds": 0.007696
+        },
+        {
+          "started_at": "2026-12-14T00:56:24.046207+00:00",
+          "status": 200,
+          "duration_seconds": 0.013077
+        },
+        {
+          "started_at": "2026-12-14T00:56:24.545713+00:00",
+          "status": 200,
+          "duration_seconds": 0.008763
+        },
+        {
+          "started_at": "2026-12-14T00:56:25.046009+00:00",
+          "status": 200,
+          "duration_seconds": 0.028027
+        },
+        {
+          "started_at": "2026-12-14T00:56:25.546456+00:00",
+          "status": 200,
+          "duration_seconds": 0.035474
+        },
+        {
+          "started_at": "2026-12-14T00:56:26.046510+00:00",
+          "status": 200,
+          "duration_seconds": 0.022779
+        },
+        {
+          "started_at": "2026-12-14T00:56:26.545693+00:00",
+          "status": 200,
+          "duration_seconds": 0.009129
+        },
+        {
+          "started_at": "2026-12-14T00:56:27.045997+00:00",
+          "status": 200,
+          "duration_seconds": 0.012924
+        },
+        {
+          "started_at": "2026-12-14T00:56:27.545682+00:00",
+          "status": 200,
+          "duration_seconds": 0.010386
+        },
+        {
+          "started_at": "2026-12-14T00:56:28.046493+00:00",
+          "status": 200,
+          "duration_seconds": 0.030952
+        },
+        {
+          "started_at": "2026-12-14T00:56:28.546322+00:00",
+          "status": 200,
+          "duration_seconds": 0.019884
+        },
+        {
+          "started_at": "2026-12-14T00:56:29.045715+00:00",
+          "status": 200,
+          "duration_seconds": 0.009156
+        },
+        {
+          "started_at": "2026-12-14T00:56:29.547739+00:00",
+          "status": 200,
+          "duration_seconds": 0.031759
+        },
+        {
+          "started_at": "2026-12-14T00:56:30.045766+00:00",
+          "status": 200,
+          "duration_seconds": 0.009177
+        },
+        {
+          "started_at": "2026-12-14T00:56:30.546307+00:00",
+          "status": 200,
+          "duration_seconds": 0.020058
+        },
+        {
+          "started_at": "2026-12-14T00:56:31.046158+00:00",
+          "status": 200,
+          "duration_seconds": 0.02189
+        },
+        {
+          "started_at": "2026-12-14T00:56:31.546652+00:00",
+          "status": 200,
+          "duration_seconds": 0.023791
+        },
+        {
+          "started_at": "2026-12-14T00:56:32.045767+00:00",
+          "status": 200,
+          "duration_seconds": 0.008709
+        },
+        {
+          "started_at": "2026-12-14T00:56:32.545982+00:00",
+          "status": 200,
+          "duration_seconds": 0.015412
+        },
+        {
+          "started_at": "2026-12-14T00:56:33.045758+00:00",
+          "status": 200,
+          "duration_seconds": 0.007851
+        }
+      ],
+      "fault": [
+        {
+          "started_at": "2026-12-14T00:56:43.823755+00:00",
+          "status": 200,
+          "duration_seconds": 0.007272
+        },
+        {
+          "started_at": "2026-12-14T00:56:44.324053+00:00",
+          "status": 200,
+          "duration_seconds": 0.014124
+        },
+        {
+          "started_at": "2026-12-14T00:56:44.823598+00:00",
+          "status": 200,
+          "duration_seconds": 0.008687
+        },
+        {
+          "started_at": "2026-12-14T00:56:45.323897+00:00",
+          "status": 200,
+          "duration_seconds": 0.008285
+        },
+        {
+          "started_at": "2026-12-14T00:56:45.823696+00:00",
+          "status": 200,
+          "duration_seconds": 0.008036
+        },
+        {
+          "started_at": "2026-12-14T00:56:46.323619+00:00",
+          "status": 200,
+          "duration_seconds": 0.008335
+        },
+        {
+          "started_at": "2026-12-14T00:56:46.823505+00:00",
+          "status": 200,
+          "duration_seconds": 0.008845
+        },
+        {
+          "started_at": "2026-12-14T00:56:47.323862+00:00",
+          "status": 200,
+          "duration_seconds": 0.014182
+        },
+        {
+          "started_at": "2026-12-14T00:56:47.823741+00:00",
+          "status": 200,
+          "duration_seconds": 0.011884
+        },
+        {
+          "started_at": "2026-12-14T00:56:48.323485+00:00",
+          "status": 200,
+          "duration_seconds": 0.007865
+        },
+        {
+          "started_at": "2026-12-14T00:56:48.823750+00:00",
+          "status": 200,
+          "duration_seconds": 0.012259
+        },
+        {
+          "started_at": "2026-12-14T00:56:49.325666+00:00",
+          "status": 200,
+          "duration_seconds": 0.01669
+        },
+        {
+          "started_at": "2026-12-14T00:56:49.824285+00:00",
+          "status": 200,
+          "duration_seconds": 0.02005
+        },
+        {
+          "started_at": "2026-12-14T00:56:50.323529+00:00",
+          "status": 200,
+          "duration_seconds": 0.014904
+        },
+        {
+          "started_at": "2026-12-14T00:56:50.824774+00:00",
+          "status": 200,
+          "duration_seconds": 0.016385
+        },
+        {
+          "started_at": "2026-12-14T00:56:51.324528+00:00",
+          "status": 200,
+          "duration_seconds": 0.025678
+        },
+        {
+          "started_at": "2026-12-14T00:56:51.824365+00:00",
+          "status": 200,
+          "duration_seconds": 0.010525
+        },
+        {
+          "started_at": "2026-12-14T00:56:52.324028+00:00",
+          "status": 200,
+          "duration_seconds": 0.040356
+        },
+        {
+          "started_at": "2026-12-14T00:56:52.823789+00:00",
+          "status": 200,
+          "duration_seconds": 0.026074
+        },
+        {
+          "started_at": "2026-12-14T00:56:53.325767+00:00",
+          "status": 200,
+          "duration_seconds": 0.016376
+        }
+      ],
+      "recovery": [
+        {
+          "started_at": "2026-12-14T00:57:01.157917+00:00",
+          "status": 200,
+          "duration_seconds": 0.007985
+        },
+        {
+          "started_at": "2026-12-14T00:57:01.658388+00:00",
+          "status": 200,
+          "duration_seconds": 0.019242
+        },
+        {
+          "started_at": "2026-12-14T00:57:02.157744+00:00",
+          "status": 200,
+          "duration_seconds": 0.008558
+        },
+        {
+          "started_at": "2026-12-14T00:57:02.657886+00:00",
+          "status": 200,
+          "duration_seconds": 0.009244
+        },
+        {
+          "started_at": "2026-12-14T00:57:03.158230+00:00",
+          "status": 200,
+          "duration_seconds": 0.018831
+        },
+        {
+          "started_at": "2026-12-14T00:57:03.658045+00:00",
+          "status": 200,
+          "duration_seconds": 0.023525
+        },
+        {
+          "started_at": "2026-12-14T00:57:04.158648+00:00",
+          "status": 200,
+          "duration_seconds": 0.018441
+        },
+        {
+          "started_at": "2026-12-14T00:57:04.657910+00:00",
+          "status": 200,
+          "duration_seconds": 0.015684
+        },
+        {
+          "started_at": "2026-12-14T00:57:05.158041+00:00",
+          "status": 200,
+          "duration_seconds": 0.020255
+        },
+        {
+          "started_at": "2026-12-14T00:57:05.657776+00:00",
+          "status": 200,
+          "duration_seconds": 0.014459
+        },
+        {
+          "started_at": "2026-12-14T00:57:06.158655+00:00",
+          "status": 200,
+          "duration_seconds": 0.034754
+        },
+        {
+          "started_at": "2026-12-14T00:57:06.657936+00:00",
+          "status": 200,
+          "duration_seconds": 0.022311
+        },
+        {
+          "started_at": "2026-12-14T00:57:07.157789+00:00",
+          "status": 200,
+          "duration_seconds": 0.015723
+        },
+        {
+          "started_at": "2026-12-14T00:57:07.657856+00:00",
+          "status": 200,
+          "duration_seconds": 0.02206
+        },
+        {
+          "started_at": "2026-12-14T00:57:08.158192+00:00",
+          "status": 200,
+          "duration_seconds": 0.012855
+        },
+        {
+          "started_at": "2026-12-14T00:57:08.657837+00:00",
+          "status": 200,
+          "duration_seconds": 0.008585
+        },
+        {
+          "started_at": "2026-12-14T00:57:09.158901+00:00",
+          "status": 200,
+          "duration_seconds": 0.023585
+        },
+        {
+          "started_at": "2026-12-14T00:57:09.657741+00:00",
+          "status": 200,
+          "duration_seconds": 0.017926
+        },
+        {
+          "started_at": "2026-12-14T00:57:10.157799+00:00",
+          "status": 200,
+          "duration_seconds": 0.01632
+        },
+        {
+          "started_at": "2026-12-14T00:57:10.658043+00:00",
+          "status": 200,
+          "duration_seconds": 0.009749
+        }
+      ]
+    },
+    "telemetry": {
+      "before": {
+        "order-api": {
+          "requests": 17.6,
+          "errors": 0.0
+        },
+        "inventory-service": {
+          "requests": 19.2,
+          "errors": 0.0
+        },
+        "pricing-service": {
+          "requests": 27.2,
+          "errors": 0.0
+        }
+      },
+      "fault": {
+        "order-api": {
+          "requests": 19.2,
+          "errors": 0.0
+        },
+        "inventory-service": {
+          "requests": 19.2,
+          "errors": 0.0
+        },
+        "pricing-service": {
+          "requests": 27.2,
+          "errors": 0.0
+        }
+      },
+      "recovery": {
+        "order-api": {
+          "requests": 25.6,
+          "errors": 0.0
+        },
+        "inventory-service": {
+          "requests": 18.8,
+          "errors": 0.0
+        },
+        "pricing-service": {
+          "requests": 19.2,
+          "errors": 0.0
+        }
+      }
+    },
+    "deployed_pods": [
+      {
+        "name": "run-953432d154c1-trt-inventory-service-55d67bff84-k4kl8",
+        "uid": "0766ad00-3427-40bf-be11-5974e975019c",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      },
+      {
+        "name": "run-953432d154c1-trt-inventory-service-55d67bff84-zj6mj",
+        "uid": "e77ced45-37cd-4ddf-8754-db09dd259e74",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      },
+      {
+        "name": "run-953432d154c1-trt-order-api-7696fff598-w45wd",
+        "uid": "297d9a59-3090-49ed-be3a-b8e69395bc18",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      },
+      {
+        "name": "run-953432d154c1-trt-pricing-service-847659768b-j6brp",
+        "uid": "3a6f2bb3-6b9f-4a52-9e6e-fa7608e9b24c",
+        "image_id": "docker.io/library/import-2026-12-13@sha256:f28b33d619176bfdeb834fa8ed1fed69e9740bfffda5fe92e2c5bc9b0a46e2c9"
+      }
+    ],
+    "warmup": [
+      {
+        "started_at": "2026-12-14T00:56:22.486057+00:00",
+        "status": 200,
+        "duration_seconds": 0.008848
+      },
+      {
+        "started_at": "2026-12-14T00:56:22.995060+00:00",
+        "status": 200,
+        "duration_seconds": 0.021986
+      },
+      {
+        "started_at": "2026-12-14T00:56:23.517411+00:00",
+        "status": 200,
+        "duration_seconds": 0.026663
+      }
+    ],
+    "experiment": {
+      "kind": "kubectl-scale",
+      "target": "inventory-service",
+      "deployment": "run-953432d154c1-trt-inventory-service",
+      "original_replicas": 2,
+      "fault_replicas": 1
+    },
+    "fault_created_at": "2026-12-14T00:56:43.621668+00:00",
+    "fault_injected_at": "2026-12-14T00:56:43.822950+00:00",
+    "fault_removed_at": "2026-12-14T00:56:59.458119+00:00"
+  },
+  "planner_input": {
+    "change": {
+      "type": "infrastructure",
+      "component": "inventory-service",
+      "description": "Evaluate a second inventory replica under a pod failure.",
+      "replicas": 2,
+      "diff": "inventory-service replicas: 1 -> 2"
+    },
+    "allowed_targets": [
+      "inventory-service",
+      "pricing-service"
+    ],
+    "fault": "pod-failure",
+    "objective": "client success ratio >= 95% and client p95 latency < 1 s",
+    "topology": {
+      "order-api": [
+        "inventory-service",
+        "pricing-service"
+      ],
+      "inventory-service": [],
+      "pricing-service": []
+    },
+    "configuration": {
+      "order-api": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 1,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        },
+        "dependency_timeout_seconds": 1.0
+      },
+      "inventory-service": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 2,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        }
+      },
+      "pricing-service": {
+        "image": "localhost/chaos-sample:v1",
+        "replicas": 1,
+        "resources": {
+          "cpu_request": "50m",
+          "memory_request": "128Mi",
+          "memory_limit": "256Mi"
+        }
+      }
+    },
+    "telemetry": {
+      "window_seconds": 10,
+      "client": {
+        "success_ratio": 1.0,
+        "p95_seconds": 0.032
+      },
+      "services": {
+        "order-api": {
+          "requests": 17.6,
+          "errors": 0.0
+        },
+        "inventory-service": {
+          "requests": 19.2,
+          "errors": 0.0
+        },
+        "pricing-service": {
+          "requests": 27.2,
+          "errors": 0.0
+        }
+      }
+    },
+    "history": [
+      {
+        "change_component": "inventory-service",
+        "target": "inventory-service",
+        "verdict": "supports_acceptance"
+      },
+      {
+        "change_component": "inventory-service",
+        "target": "inventory-service",
+        "verdict": "supports_acceptance"
+      },
+      {
+        "change_component": "inventory-service",
+        "target": "inventory-service",
+        "verdict": "supports_acceptance"
+      },
+      {
+        "change_component": "inventory-service",
+        "target": "inventory-service",
+        "verdict": "supports_acceptance"
+      },
+      {
+        "change_component": "inventory-service",
+        "target": "inventory-service",
+        "verdict": "supports_acceptance"
+      }
+    ]
+  },
+  "plan": {
+    "target": "inventory-service",
+    "rationale": "The change increases inventory-service replicas from 1 to 2, explicitly to evaluate resilience under pod failure. Testing inventory-service directly validates whether the second replica provides the intended redundancy. With 2 replicas, one pod failure should allow the remaining pod to handle requests while maintaining the 95% success ratio and sub-1s p95 latency objective. Although all 5 historical experiments targeted inventory-service with supporting verdicts, those tests were conducted with the previous single-replica configuration, making this experiment necessary to validate the new 2-replica setup under the same fault condition.",
+    "hypothesis": "When one inventory-service pod fails with 2 replicas deployed, the remaining replica will maintain client success ratio at or above 95% and p95 latency below 1 second.",
+    "action": "pod-failure"
+  },
+  "approval": {
+    "by": "--yes",
+    "at": "2026-12-14T00:56:43.621110+00:00"
+  },
+  "analysis": {
+    "windows": {
+      "before": {
+        "count": 20,
+        "success_ratio": 1.0,
+        "p95_seconds": 0.031759,
+        "objective_met": true
+      },
+      "fault": {
+        "count": 20,
+        "success_ratio": 1.0,
+        "p95_seconds": 0.026074,
+        "objective_met": true
+      },
+      "recovery": {
+        "count": 20,
+        "success_ratio": 1.0,
+        "p95_seconds": 0.023585,
+        "objective_met": true
+      }
+    },
+    "evidence_index": {
+      "before.success_ratio": 1.0,
+      "before.p95_seconds": 0.032,
+      "before.server.order-api.requests": 17.6,
+      "before.server.order-api.errors": 0.0,
+      "before.server.inventory-service.requests": 19.2,
+      "before.server.inventory-service.errors": 0.0,
+      "before.server.pricing-service.requests": 27.2,
+      "before.server.pricing-service.errors": 0.0,
+      "fault.success_ratio": 1.0,
+      "fault.p95_seconds": 0.026,
+      "fault.server.order-api.requests": 19.2,
+      "fault.server.order-api.errors": 0.0,
+      "fault.server.inventory-service.requests": 19.2,
+      "fault.server.inventory-service.errors": 0.0,
+      "fault.server.pricing-service.requests": 27.2,
+      "fault.server.pricing-service.errors": 0.0,
+      "recovery.success_ratio": 1.0,
+      "recovery.p95_seconds": 0.024,
+      "recovery.server.order-api.requests": 25.6,
+      "recovery.server.order-api.errors": 0.0,
+      "recovery.server.inventory-service.requests": 18.8,
+      "recovery.server.inventory-service.errors": 0.0,
+      "recovery.server.pricing-service.requests": 19.2,
+      "recovery.server.pricing-service.errors": 0.0,
+      "control.before.success_ratio": 1.0,
+      "control.before.p95_seconds": 0.032,
+      "control.before.server.order-api.requests": 22.4,
+      "control.before.server.order-api.errors": 0.0,
+      "control.before.server.inventory-service.requests": 25.6,
+      "control.before.server.inventory-service.errors": 0.0,
+      "control.before.server.pricing-service.requests": 19.2,
+      "control.before.server.pricing-service.errors": 0.0,
+      "control.fault.success_ratio": 1.0,
+      "control.fault.p95_seconds": 0.026,
+      "control.fault.server.order-api.requests": 22.4,
+      "control.fault.server.order-api.errors": 0.0,
+      "control.fault.server.inventory-service.requests": 27.2,
+      "control.fault.server.inventory-service.errors": 0.0,
+      "control.fault.server.pricing-service.requests": 19.2,
+      "control.fault.server.pricing-service.errors": 0.0,
+      "control.recovery.success_ratio": 1.0,
+      "control.recovery.p95_seconds": 0.025,
+      "control.recovery.server.order-api.requests": 20.3,
+      "control.recovery.server.order-api.errors": 0.0,
+      "control.recovery.server.inventory-service.requests": 18.7,
+      "control.recovery.server.inventory-service.errors": 0.0,
+      "control.recovery.server.pricing-service.requests": 27.2,
+      "control.recovery.server.pricing-service.errors": 0.0,
+      "diff.fault.success_ratio": 0.0,
+      "diff.fault.p95_seconds": -0.0
+    },
+    "reference": {
+      "verdict": "supports_acceptance",
+      "rationale": "Treatment met the objective and stayed within control bounds while inventory-service failed. Treatment vs. control during fault: success 1.000 vs. 1.000 (diff +0.000), p95 0.026s vs. 0.026s (diff -0.000s).",
+      "evidence": [
+        {
+          "ref": "before.success_ratio",
+          "value": 1.0
+        },
+        {
+          "ref": "fault.success_ratio",
+          "value": 1.0
+        },
+        {
+          "ref": "control.fault.success_ratio",
+          "value": 1.0
+        },
+        {
+          "ref": "diff.fault.success_ratio",
+          "value": 0.0
+        },
+        {
+          "ref": "fault.p95_seconds",
+          "value": 0.026
+        },
+        {
+          "ref": "control.fault.p95_seconds",
+          "value": 0.026
+        },
+        {
+          "ref": "diff.fault.p95_seconds",
+          "value": -0.0
+        },
+        {
+          "ref": "recovery.success_ratio",
+          "value": 1.0
+        }
+      ],
+      "uncertainty": "Short window with few requests; no repetitions.",
+      "follow_up": "Repeat with more load or test another dependency than inventory-service."
+    },
+    "control_windows": {
+      "before": {
+        "count": 20,
+        "success_ratio": 1.0,
+        "p95_seconds": 0.032146,
+        "objective_met": true
+      },
+      "fault": {
+        "count": 20,
+        "success_ratio": 1.0,
+        "p95_seconds": 0.026379,
+        "objective_met": true
+      },
+      "recovery": {
+        "count": 20,
+        "success_ratio": 1.0,
+        "p95_seconds": 0.024793,
+        "objective_met": true
+      }
+    },
+    "agent": {
+      "valid": true,
+      "verdict": {
+        "verdict": "supports_acceptance",
+        "rationale": "The experiment validates that deploying 2 replicas of inventory-service maintains system resilience under pod failure. During the fault phase, the treatment twin with one inventory-service pod failed achieved 100% success ratio and 0.026s p95 latency, both exceeding the objective thresholds of 95% success ratio and sub-1s latency. The control twin running the same 2-replica configuration without fault also maintained 100% success ratio and 0.026s p95 latency. The differential measurements show zero degradation between treatment and control during the fault phase. All phases including before and recovery maintained perfect success ratios and low latencies. The zero error counts across all services in all phases confirm system stability. The hypothesis that the remaining replica would maintain performance objectives is confirmed by the evidence.",
+        "evidence": [
+          {
+            "ref": "fault.success_ratio",
+            "value": 1.0
+          },
+          {
+            "ref": "fault.p95_seconds",
+            "value": 0.026
+          },
+          {
+            "ref": "control.fault.success_ratio",
+            "value": 1.0
+          },
+          {
+            "ref": "control.fault.p95_seconds",
+            "value": 0.026
+          },
+          {
+            "ref": "diff.fault.success_ratio",
+            "value": 0.0
+          },
+          {
+            "ref": "diff.fault.p95_seconds",
+            "value": 0.0
+          },
+          {
+            "ref": "fault.server.inventory-service.errors",
+            "value": 0.0
+          },
+          {
+            "ref": "before.success_ratio",
+            "value": 1.0
+          }
+        ],
+        "uncertainty": "The experiment was conducted under specific load conditions reflected by the request rates (approximately 19-27 requests per measurement interval). Performance under significantly higher load, sustained failures, or cascading failures across multiple services remains untested. The zero differential in fault phase metrics suggests either very effective failover or potentially insufficient sensitivity in measurement granularity to detect transient degradation during pod termination and traffic redistribution.",
+        "follow_up": "Conduct a sustained pod failure experiment where the failed inventory-service pod remains down for an extended duration (e.g., 10-15 minutes) while gradually increasing client request rate to identify the load threshold at which a single replica can no longer maintain the 95% success ratio and sub-1s latency objectives."
+      },
+      "agrees_with_reference": true
+    }
+  },
+  "finished_at": "2026-12-14T00:57:31.226860+00:00"
+}

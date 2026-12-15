@@ -1,0 +1,806 @@
+{
+  "agents": "openrouter",
+  "model": "anthropic/claude-sonnet-4.5",
+  "results": [
+    {
+      "scenario": "inventory-replicas",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas to improve availability. Testing pod failure on inventory-service directly validates whether the new replica configuration provides the intended resilience. With 2 replicas, killing one pod should allow the remaining replica to handle requests while Kubernetes restarts the failed pod, maintaining the 95% success ratio and sub-1s p95 latency objectives. This directly tests the redundancy introduced by the infrastructure change.",
+        "hypothesis": "When one inventory-service pod fails, the remaining replica will maintain client success ratio at or above 95% and p95 latency below 1 second during the failure and recovery period.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas to improve availability. Testing pod failure on inventory-service directly validates whether the new replica configuration provides the intended resilience. With 2 replicas, killing one pod should allow the remaining replica to handle requests while Kubernetes restarts the failed pod, maintaining the 95% success ratio and sub-1s p95 latency objectives. This directly tests the redundancy introduced by the infrastructure change.",
+        "hypothesis": "When one inventory-service pod fails, the remaining replica will maintain client success ratio at or above 95% and p95 latency below 1 second during the failure and recovery period.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas, introducing redundancy. A pod-failure experiment on inventory-service directly tests whether this scaling change achieves its intended resilience goal: maintaining service availability when one pod fails. Since order-api depends on inventory-service, this experiment validates that the new replica count allows order-api to continue serving requests successfully even during a pod failure. This is the most direct test of the infrastructure change's effectiveness.",
+        "hypothesis": "When one inventory-service pod fails after scaling to two replicas, order-api will maintain at least 95% success ratio and sub-1s p95 latency by routing traffic to the remaining healthy replica.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas, introducing redundancy. A pod-failure experiment on inventory-service directly tests whether this scaling change achieves its intended resilience goal. With 2 replicas, failing one pod should allow the remaining replica to handle requests, maintaining the client success ratio >= 95% and p95 latency < 1s. This validates that the new configuration provides fault tolerance for inventory-service failures, which order-api depends on. Testing pricing-service would not validate the inventory-service scaling change.",
+        "hypothesis": "When one inventory-service pod fails after scaling to two replicas, the remaining replica will maintain client success ratio >= 95% and p95 latency < 1s.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas, introducing redundancy. Testing pod failure against inventory-service directly validates whether this scaling change achieves its intended resilience benefit. With 2 replicas, the service should remain available when one pod fails, allowing order-api to continue processing requests. This is the most direct test of the infrastructure change. Pricing-service remains at 1 replica and is unchanged, making it a less relevant target for validating this specific scaling modification.",
+        "hypothesis": "When one inventory-service pod fails, the remaining replica will handle all requests and the client success ratio will remain at or above 95% with p95 latency below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas, introducing redundancy. Testing pod failure against inventory-service directly validates whether this scaling change achieves its intended resilience benefit. With 2 replicas, the service should handle a single pod failure gracefully through the remaining replica. The order-api depends on inventory-service with a 1-second timeout, making this the most direct test of the infrastructure change's impact on system reliability. Pricing-service remains at 1 replica and is unchanged, making it a less relevant target for validating this specific scaling modification.",
+        "hypothesis": "When one inventory-service pod fails, the order-api maintains at least 95% success ratio and sub-1s p95 latency by routing requests to the remaining healthy inventory-service replica.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas to improve availability. Testing pod failure against inventory-service directly validates whether the new replica configuration provides the intended resilience. With 2 replicas, killing one pod should allow the remaining replica to handle requests while Kubernetes restarts the failed pod. This tests the core purpose of the scaling change. Pricing-service remains at 1 replica (no redundancy), so its failure would cause outages regardless of inventory-service scaling. Since order-api depends on both services and has a 1-second timeout, inventory-service failure with 2 replicas should demonstrate graceful degradation or full availability, validating the infrastructure improvement.",
+        "hypothesis": "When one inventory-service pod fails, the remaining replica will handle all requests and the client success ratio will remain at or above 95% with p95 latency below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas to improve availability. Testing pod failure against inventory-service directly validates whether the new replica configuration provides the intended resilience. With 2 replicas, killing one pod should allow the remaining replica to handle requests while Kubernetes restarts the failed pod. This tests the core purpose of the scaling change. Pricing-service remains at 1 replica (no redundancy), so its failure would cause outages regardless of inventory-service scaling. Since order-api depends on both services and has a 1-second timeout, inventory-service failure with 2 replicas should demonstrate graceful degradation or full availability, validating the infrastructure improvement.",
+        "hypothesis": "When one inventory-service pod fails, the remaining replica will maintain client success ratio at or above 95% and p95 latency below 1 second throughout the failure and recovery period.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas to improve availability. Testing pod failure against inventory-service directly validates whether the new replica configuration provides the intended resilience. With 2 replicas, the service should handle a single pod failure gracefully while order-api continues to route requests to the surviving pod. This is the most direct test of the scaling change's effectiveness. Pricing-service remains at 1 replica and is unchanged, making it a less relevant target for validating this specific infrastructure change.",
+        "hypothesis": "When one inventory-service pod fails, the remaining replica will handle all requests and the client success ratio will remain at or above 95% with p95 latency below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The change scales inventory-service from 1 to 2 replicas to improve availability. Testing pod failure against inventory-service directly validates whether the new replica configuration provides the intended resilience. With 2 replicas, one pod failure should allow the remaining replica to handle requests while maintaining the 95% success ratio and sub-1s p95 latency objectives. This is the most direct test of the scaling change's effectiveness. Pricing-service remains at 1 replica and is unchanged, making it a less relevant target for validating this specific infrastructure change.",
+        "hypothesis": "When one inventory-service pod fails, the remaining replica will handle all inventory requests successfully, maintaining client success ratio at or above 95% and p95 latency below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api validation logic update likely involves checking product availability and stock levels during order processing, making inventory-service a critical dependency. Testing pod failure of inventory-service will verify that the updated validation logic handles inventory service unavailability gracefully, implements proper timeouts and retries, and maintains the required 95% success ratio. This is the most direct dependency for order validation as orders must verify inventory before acceptance.",
+        "hypothesis": "When inventory-service pods fail during order validation, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through graceful degradation or retry mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api validation logic update likely involves checking product availability and stock levels during order processing, making inventory-service a critical dependency. Testing pod failure of inventory-service will verify that the updated validation logic handles inventory service unavailability gracefully, implements proper timeouts and retries, and maintains the required 95% success ratio. This is the most direct dependency for order validation as orders must verify inventory before acceptance.",
+        "hypothesis": "When inventory-service pods fail during order validation, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through graceful degradation or retry mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely includes checking inventory availability before accepting orders. Since order-api directly depends on inventory-service (per topology), the new validation logic must handle inventory-service failures gracefully to maintain the 95% success ratio objective. Testing inventory-service pod failure will verify that the updated validation logic includes proper timeout handling, retries, or fallback mechanisms when inventory checks fail.",
+        "hypothesis": "When inventory-service pods fail, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second through graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely includes checking inventory availability before accepting orders. Since order-api directly depends on inventory-service according to the topology, and validation logic typically verifies stock levels, testing inventory-service failure is critical to ensure the new validation handles unavailability gracefully. Inventory-service is a direct dependency that would be invoked during order validation, making it the most relevant target to verify resilience of the updated validation code.",
+        "hypothesis": "When inventory-service pods fail, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second through proper timeout handling and fallback mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely involves checking inventory availability before accepting orders. The order-api directly depends on inventory-service according to the topology. With only 1 replica of inventory-service and a 1-second dependency timeout in order-api, a pod failure of inventory-service will test whether the updated validation logic properly handles inventory service unavailability. This is critical because order validation typically requires inventory checks, and the new logic must gracefully handle this dependency failure to maintain the 95% success ratio objective.",
+        "hypothesis": "When inventory-service pod fails, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second by gracefully handling inventory service unavailability.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely involves checking inventory availability before accepting orders. The order-api directly depends on inventory-service according to the topology. With only 1 replica of inventory-service and a 1-second dependency timeout in order-api, a pod failure of inventory-service will test whether the updated validation logic properly handles inventory service unavailability. This is critical since validation logic changes could introduce new failure modes in dependency handling. Inventory-service is chosen over pricing-service as inventory checks are typically essential for order validation, while pricing might have fallback mechanisms.",
+        "hypothesis": "When inventory-service pod fails, the order-api with updated validation logic will maintain client success ratio >= 95% and p95 latency < 1s through proper timeout handling and graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic and directly depends on both inventory-service and pricing-service. Since order-api has only 1 replica and a 1-second dependency timeout, it cannot tolerate downstream failures. Testing inventory-service pod failure is critical because order validation likely checks inventory availability before accepting orders. With inventory-service having only 1 replica, its failure will directly impact the updated validation logic's error handling. Current telemetry shows zero errors, so we need to verify the new validation code handles inventory-service unavailability gracefully.",
+        "hypothesis": "When inventory-service pod fails, the updated order validation logic in order-api will maintain client success ratio at or above 95% and p95 latency below 1 second by properly handling inventory check failures.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic and directly depends on both inventory-service and pricing-service. Since order-api has only 1 replica and a 1-second dependency timeout, it cannot tolerate downstream failures. Testing inventory-service pod failure is critical because order validation likely checks inventory availability before accepting orders. With inventory-service having only 1 replica, its failure will directly impact the updated validation logic's error handling. Current telemetry shows zero errors, so we need to verify the new validation code handles inventory-service unavailability gracefully.",
+        "hypothesis": "When inventory-service pod fails, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second by properly handling inventory check failures.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change updates order validation logic in order-api, which depends on both inventory-service and pricing-service. History shows three experiments already tested inventory-service pod failure with acceptance verdicts. To achieve comprehensive coverage of order-api's dependencies under the new validation logic, we must test pricing-service resilience. Both services have single replicas with no redundancy, making pod failure critical. No pricing-service experiments exist in history, leaving this dependency path untested for the updated validation logic.",
+        "hypothesis": "When pricing-service pod fails, order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through timeout handling and graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The order-api change updates order validation logic and depends on both inventory-service and pricing-service. History shows three experiments already tested inventory-service pod failure with acceptance verdicts. To achieve comprehensive coverage of the change's resilience, we must test the other direct dependency. Pricing-service has not been tested yet for this change, making it the appropriate target. Both dependencies have single replicas with no redundancy, and order-api has a 1-second timeout for dependency calls. Testing pricing-service failure validates whether the updated validation logic properly handles pricing unavailability.",
+        "hypothesis": "When pricing-service pod fails, order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through proper timeout handling and error responses.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api validation logic update likely involves checking product availability and stock levels during order processing, making inventory-service a critical dependency. Testing pod failure of inventory-service will verify that the updated validation logic handles inventory service unavailability gracefully, implements proper timeouts and retries, and maintains the required 95% success ratio. This is the most direct dependency for order validation as orders must verify inventory before acceptance.",
+        "hypothesis": "When inventory-service pods fail during order validation, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through proper error handling and fallback mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api validation logic update likely involves checking product availability and stock levels during order processing, making inventory-service a critical dependency. Testing pod failure of inventory-service will verify that the updated validation logic handles inventory service unavailability gracefully, implements proper timeouts and retries, and maintains the required 95% success ratio. This is the most direct dependency for order validation as orders must verify inventory before acceptance.",
+        "hypothesis": "When inventory-service pods fail, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second through proper error handling and fallback mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely includes checking inventory availability before accepting orders. Since order-api directly depends on inventory-service (per topology), the new validation logic must handle inventory-service failures gracefully to maintain the 95% success ratio objective. Testing inventory-service pod failure will verify that the updated validation logic includes proper timeout handling, retries, or fallback mechanisms when inventory checks fail.",
+        "hypothesis": "When inventory-service pods fail, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second through graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely includes checking inventory availability before accepting orders. Since order-api directly depends on inventory-service (per topology), the new validation logic must handle inventory-service failures gracefully to maintain the 95% success ratio objective. Testing inventory-service pod failure will verify that the updated validation logic includes proper timeout handling, retries, or fallback mechanisms when inventory checks fail.",
+        "hypothesis": "When inventory-service pods fail, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second through graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely involves checking inventory availability before accepting orders. The order-api directly depends on inventory-service according to the topology. With only 1 replica of inventory-service and a 1-second dependency timeout in order-api, a pod failure of inventory-service will test whether the updated validation logic properly handles inventory service unavailability. This is critical because order validation typically requires inventory checks, and the new logic must gracefully degrade or fail appropriately when this dependency is unavailable.",
+        "hypothesis": "When inventory-service pod fails, the order-api with updated validation logic will maintain client success ratio >= 95% and p95 latency < 1s by properly handling inventory service unavailability.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely involves checking inventory availability before accepting orders. The order-api directly depends on inventory-service according to the topology. With only 1 replica of inventory-service and a 1-second dependency timeout in order-api, a pod failure of inventory-service will test whether the updated validation logic properly handles inventory service unavailability. This is critical because validation logic changes could introduce new failure modes in dependency handling. Inventory-service is chosen over pricing-service as inventory checks are typically essential for order validation, while pricing might have fallback mechanisms.",
+        "hypothesis": "When inventory-service pod fails, the order-api with updated validation logic will maintain client success ratio >= 95% and p95 latency < 1s through proper timeout handling and graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic and directly depends on both inventory-service and pricing-service. Telemetry shows pricing-service already has 1 error out of 19 requests, while inventory-service has 0 errors out of 20 requests, indicating inventory-service is currently more stable. Testing inventory-service pod failure will verify that the new validation logic in order-api properly handles inventory service unavailability, which is critical for order validation. Since both services have only 1 replica, failure will cause complete unavailability. The dependency timeout is 1.0 seconds, so the experiment tests whether order-api can maintain the 95% success ratio and sub-1s p95 latency objective when inventory checks fail or timeout.",
+        "hypothesis": "When inventory-service pod fails, order-api will maintain client success ratio at or above 95% and p95 latency below 1 second by gracefully handling inventory service timeouts within the configured 1.0 second dependency timeout.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic and directly depends on both inventory-service and pricing-service. Telemetry shows pricing-service already has 1 error out of 19 requests, while inventory-service has 0 errors out of 20 requests, indicating inventory-service is currently more stable. Testing inventory-service pod failure will verify that the new validation logic in order-api properly handles inventory service unavailability, which is critical for order validation. Since both services have only 1 replica, failure will cause complete unavailability. The dependency timeout is 1.0 seconds, so the experiment tests whether order-api can maintain the 95% success ratio and sub-1s p95 latency objective when inventory checks fail or timeout.",
+        "hypothesis": "When inventory-service pod fails, order-api will maintain client success ratio at or above 95% and p95 latency below 1 second by gracefully handling inventory service timeouts within the configured 1.0 second dependency timeout.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic and directly depends on both inventory-service and pricing-service. With no prior experiments, we must test the most critical dependency first. Inventory-service shows 0 errors in telemetry while pricing-service shows 1 error, suggesting inventory-service may be more stable but untested under failure. Since order validation typically checks inventory availability before pricing, inventory-service is likely called first in the order flow. Testing pod failure of inventory-service will verify that the new validation logic properly handles inventory service unavailability, which is essential for order processing. Both services run single replicas, making them equally vulnerable, but inventory-service failure directly impacts order validation at the earliest stage.",
+        "hypothesis": "When inventory-service pod fails, the updated order validation logic in order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through proper timeout handling and error responses.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic and directly depends on both inventory-service and pricing-service. With no prior experiments, we must test the most critical dependency first. Inventory-service shows 0 errors in telemetry while pricing-service shows 1 error, suggesting inventory-service may be more stable but untested under failure. Both services have only 1 replica, making them single points of failure. Testing inventory-service pod failure validates whether the updated order validation logic in order-api can gracefully handle inventory unavailability, which is typically checked early in order processing workflows before pricing calculations.",
+        "hypothesis": "When inventory-service pod fails, order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through proper timeout handling and error responses.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api validation logic update likely involves checking product availability and stock levels during order processing, making inventory-service a critical dependency. Testing pod failure of inventory-service will verify that the updated validation logic handles inventory service unavailability gracefully, implements proper timeouts and retries, and maintains the required 95% success ratio. This is the most direct dependency for order validation as orders must verify inventory before acceptance.",
+        "hypothesis": "When inventory-service pods fail during order validation, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through proper error handling and fallback mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api validation logic update likely involves checking product availability and stock levels during order processing, making inventory-service a critical dependency. Testing pod failure of inventory-service will verify that the updated validation logic handles inventory service unavailability gracefully, implements proper timeouts and retries, and maintains the required 95% success ratio. This is the most direct dependency for order validation as orders must verify inventory before acceptance.",
+        "hypothesis": "When inventory-service pods fail during order validation, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through graceful degradation or retry mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely includes checking inventory availability before accepting orders. Since order-api directly depends on inventory-service (per topology), the new validation logic must handle inventory-service failures gracefully to maintain the 95% success ratio objective. Testing inventory-service pod failure will verify that the updated validation logic includes proper timeout handling, retries, or fallback mechanisms when inventory checks fail.",
+        "hypothesis": "When inventory-service pods fail, the updated order-api validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second through graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely involves checking inventory availability before accepting orders. Since order-api directly depends on inventory-service according to the topology, and validation typically requires verifying stock levels, testing inventory-service failure will reveal whether the new validation logic handles inventory service unavailability gracefully. This is the most critical dependency to test for order validation resilience.",
+        "hypothesis": "When inventory-service pods fail, the updated order validation logic in order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through proper timeout handling and fallback mechanisms.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely involves checking inventory availability before accepting orders. Since inventory-service has 2 replicas providing redundancy, testing pod failure here validates that the new validation logic properly handles inventory service degradation. Pricing-service has only 1 replica making it a single point of failure, but inventory checks are more central to order validation. The 1-second dependency timeout in order-api means the validation logic must gracefully handle inventory-service failures within this constraint.",
+        "hypothesis": "When one inventory-service pod fails, the updated order validation logic in order-api will continue processing orders using the remaining inventory-service replica, maintaining client success ratio at or above 95% and p95 latency below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "The order-api change updates order validation logic, which likely involves checking inventory availability before accepting orders. Since inventory-service has 2 replicas providing redundancy, testing pod failure here validates that the new validation logic properly handles inventory service degradation. Pricing-service has only 1 replica making it a single point of failure, but inventory checks are more central to order validation. The 1-second dependency timeout in order-api means the validation logic must gracefully handle inventory-service failures within this constraint.",
+        "hypothesis": "When one inventory-service pod fails, the updated order validation logic in order-api will continue processing orders using the remaining inventory-service replica, maintaining client success ratio at or above 95% and p95 latency below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The order-api change updates order validation logic and depends on both inventory-service and pricing-service. Since pricing-service has only 1 replica (no redundancy) while inventory-service has 2 replicas, pricing-service represents a single point of failure. The updated validation logic in order-api must handle pricing-service unavailability gracefully given the 1.0s dependency timeout. Testing pod failure of pricing-service directly validates whether the new order validation can maintain the 95% success ratio and sub-1s p95 latency objectives when this critical, non-redundant dependency fails.",
+        "hypothesis": "When pricing-service pod fails, order-api with updated validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second by gracefully handling the pricing-service timeout within the configured 1.0s dependency timeout.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The order-api change updates order validation logic and depends on both inventory-service and pricing-service. Since pricing-service has only 1 replica (no redundancy) while inventory-service has 2 replicas, pricing-service represents a single point of failure. The updated validation logic in order-api must handle pricing-service unavailability gracefully given the 1.0s dependency timeout. Testing pod failure of pricing-service directly validates whether the new order validation can maintain the 95% success ratio and sub-1s p95 latency objectives when this critical, non-redundant dependency fails.",
+        "hypothesis": "When pricing-service pod fails, order-api with updated validation logic will maintain client success ratio at or above 95% and p95 latency below 1 second by gracefully handling the pricing-service timeout within the configured 1.0s dependency timeout.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The order-api change updates order validation logic and depends on both inventory-service and pricing-service. Since inventory-service has 2 replicas providing redundancy, a pod failure there is less likely to expose validation issues. Pricing-service has only 1 replica, making it a single point of failure. Testing pod failure of pricing-service will verify whether the new validation logic in order-api properly handles pricing service unavailability within the 1-second dependency timeout, which is critical for maintaining the 95% success ratio objective. No prior experiments exist to have covered this scenario.",
+        "hypothesis": "When pricing-service pod fails, the updated order validation logic in order-api will maintain client success ratio at or above 95% and p95 latency below 1 second by gracefully handling the pricing service unavailability.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The order-api change updates order validation logic and depends on both inventory-service and pricing-service. Since inventory-service has 2 replicas providing redundancy, a pod failure there is less likely to expose validation issues. Pricing-service has only 1 replica, making it a single point of failure. Testing pod failure of pricing-service will verify whether the new validation logic in order-api properly handles pricing service unavailability within the 1-second dependency timeout, which is critical for maintaining the 95% success ratio objective. No prior experiments exist to have covered this scenario.",
+        "hypothesis": "When pricing-service pod fails, the updated order validation logic in order-api will maintain client success ratio at or above 95% and p95 latency below 1 second by gracefully handling the pricing service unavailability.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component by updating its image to implement new pricing calculation logic. Testing pod failure of pricing-service itself is the most direct way to validate that the new pricing-v2 implementation maintains availability and meets the client success ratio and latency objectives under failure conditions. Since this is the changed component, verifying its resilience with the new code is the highest priority before testing downstream dependencies.",
+        "hypothesis": "When pricing-service pods fail, the remaining pricing-service replicas will continue serving requests such that client success ratio remains at or above 95% and p95 latency stays below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component by updating its image to implement new pricing calculation logic. Testing pod failure of pricing-service itself is the most direct way to validate that the new pricing-v2 implementation maintains availability and meets the client success ratio and latency objectives under failure conditions. Since this is the changed component, verifying its resilience with the new code is the highest priority before testing downstream dependencies.",
+        "hypothesis": "When pricing-service pods fail, the remaining pricing-service replicas will continue serving requests such that client success ratio remains at or above 95% and p95 latency stays below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component by updating its image to implement new pricing calculation logic. Testing pod failure of pricing-service itself is the most direct way to validate that the new pricing-v2 implementation maintains availability and graceful degradation under failure conditions. Since order-api depends on pricing-service, this experiment will reveal whether the updated pricing calculation handles failures correctly and whether order-api can maintain the required 95% success ratio and sub-1s p95 latency when pricing-service pods fail.",
+        "hypothesis": "When pricing-service pods fail, the order-api will maintain at least 95% success ratio and p95 latency below 1 second despite the new pricing calculation logic.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component by updating its image to implement new pricing calculation logic. Testing pod failure of pricing-service itself is the most direct way to validate that the new pricing-v2 implementation maintains availability and graceful degradation under failure conditions. Since order-api depends on pricing-service, this experiment will reveal whether the updated pricing calculation handles failures correctly and whether order-api can maintain the required 95% success ratio and sub-1s p95 latency when pricing-service pods fail.",
+        "hypothesis": "When pricing-service pods fail, the order-api will maintain at least 95% client success ratio and p95 latency below 1 second despite the new pricing calculation logic.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component with a new image version (pricing-v2) that alters pricing calculation logic. Since order-api depends on pricing-service and pricing-service has only 1 replica with no redundancy, a pod failure will directly test whether the new pricing calculation handles failures gracefully and whether order-api can maintain the 95% success ratio and sub-1s p95 latency objective when pricing-service becomes unavailable. This is the most critical test for the proposed change as it validates resilience of the modified component itself.",
+        "hypothesis": "When pricing-service pod fails, order-api will maintain at least 95% client success ratio and p95 latency below 1 second despite the unavailability of the newly deployed pricing calculation service.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component with a new image version (pricing-v2) that alters pricing calculation logic. Since order-api depends on pricing-service and pricing-service has only 1 replica with no redundancy, a pod failure will directly test whether the new pricing calculation handles failures gracefully and whether order-api can maintain the 95% success ratio and sub-1s p95 latency objective when pricing-service becomes unavailable. This is the most critical test for the proposed change as it validates resilience of the modified component itself.",
+        "hypothesis": "When pricing-service pod fails, order-api will maintain at least 95% client success ratio and p95 latency below 1 second despite the unavailability of the newly deployed pricing calculation service.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies pricing-service with a new image version (pricing-v2). This is the component being changed and must be tested for resilience. With only 1 replica, a pod failure will directly test whether the new pricing calculation handles failures gracefully and whether order-api can maintain the success ratio and latency objectives when pricing-service is unavailable. Since order-api depends on pricing-service and has a 1-second timeout, this experiment directly validates the impact of the change on system reliability.",
+        "hypothesis": "When pricing-service pod fails, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through timeout handling and graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component by updating its image to pricing-v2. Since pricing-service has only 1 replica and is a direct dependency of order-api, a pod failure will test whether the new pricing calculation handles failures gracefully and whether order-api can maintain the required success ratio and latency objectives when pricing-service is unavailable. This is the most critical test for the proposed change as it directly validates the resilience of the modified component under failure conditions.",
+        "hypothesis": "When pricing-service pod fails, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through timeout handling and graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component with a new image version (pricing-v2). Since this is the component being changed, testing its resilience under pod failure is critical to validate the new pricing calculation logic handles failures gracefully. The pricing-service has only 1 replica, making it a single point of failure. Order-api depends on pricing-service with a 1-second timeout, so a pod failure will directly impact client requests. No previous experiments have been conducted (empty history), making this the highest priority test. Testing inventory-service would not directly validate the pricing calculation change.",
+        "hypothesis": "When pricing-service pod fails, the order-api will maintain client success ratio at or above 95% and p95 latency below 1 second through timeout handling and graceful degradation.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "The change directly modifies the pricing-service component with a new image version (pricing-v2). Since this is the component being changed, testing its resilience under pod failure is critical to validate the new pricing calculation logic handles failures gracefully. The pricing-service has only 1 replica, making it a single point of failure. Order-api depends on pricing-service with a 1-second timeout, so a pod failure will directly impact client requests. No previous experiments have been conducted (empty history), making this the highest priority test. Testing inventory-service would not directly validate the pricing calculation change.",
+        "hypothesis": "When pricing-service pod fails, the order-api will handle the failure within the 1-second timeout and maintain client success ratio at or above 95% with p95 latency below 1 second.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    }
+  ]
+}

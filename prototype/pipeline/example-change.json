@@ -1,0 +1,6 @@
+{
+  "type": "infrastructure",
+  "component": "inventory-service",
+  "description": "Evaluate a second inventory replica under a pod failure.",
+  "replicas": 2
+}

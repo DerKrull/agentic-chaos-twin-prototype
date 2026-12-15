@@ -1,0 +1,806 @@
+{
+  "agents": "rules",
+  "model": null,
+  "results": [
+    {
+      "scenario": "inventory-replicas",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "inventory-replicas",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "inventory-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to inventory-service.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-coverage-gap",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-fragile-dependency",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "inventory-service",
+        "rationale": "inventory-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one inventory-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "inventory-service",
+      "relevant": false
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "order-api-redundancy",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to order-api.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 0,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 0,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 1,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 1,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 2,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 2,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 3,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 3,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 4,
+      "repeat": 0,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    },
+    {
+      "scenario": "pricing-image",
+      "level": 4,
+      "repeat": 1,
+      "expected": [
+        "pricing-service"
+      ],
+      "plan": {
+        "target": "pricing-service",
+        "rationale": "pricing-service is the least redundant, most error-prone or least tested component affected by the change to pricing-service.",
+        "hypothesis": "Requests keep meeting the objective while one pricing-service pod fails.",
+        "action": "pod-failure"
+      },
+      "target": "pricing-service",
+      "relevant": true
+    }
+  ]
+}

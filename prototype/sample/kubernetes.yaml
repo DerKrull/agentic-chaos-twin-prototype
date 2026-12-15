@@ -1,0 +1,172 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-api
+  namespace: prototype-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-api
+  template:
+    metadata:
+      labels:
+        app: order-api
+    spec:
+      containers:
+        - name: service
+          image: localhost/chaos-sample:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SERVICE_NAME
+              value: order-api
+            - name: DEPENDENCY_TIMEOUT_SECONDS
+              value: "1"
+            - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+              value: http://jaeger.monitoring.svc.cluster.local:4318/v1/traces
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-api
+  namespace: prototype-app
+  annotations:
+    prometheus.io/scrape: "true"
+spec:
+  selector:
+    app: order-api
+  ports:
+    - name: metrics
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-service
+  namespace: prototype-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inventory-service
+  template:
+    metadata:
+      labels:
+        app: inventory-service
+    spec:
+      containers:
+        - name: service
+          image: localhost/chaos-sample:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SERVICE_NAME
+              value: inventory-service
+            - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+              value: http://jaeger.monitoring.svc.cluster.local:4318/v1/traces
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory-service
+  namespace: prototype-app
+  annotations:
+    prometheus.io/scrape: "true"
+spec:
+  selector:
+    app: inventory-service
+  ports:
+    - name: metrics
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pricing-service
+  namespace: prototype-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pricing-service
+  template:
+    metadata:
+      labels:
+        app: pricing-service
+    spec:
+      containers:
+        - name: service
+          image: localhost/chaos-sample:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SERVICE_NAME
+              value: pricing-service
+            - name: OTEL_EXPORTER_OTLP_TRACES_ENDPOINT
+              value: http://jaeger.monitoring.svc.cluster.local:4318/v1/traces
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pricing-service
+  namespace: prototype-app
+  annotations:
+    prometheus.io/scrape: "true"
+spec:
+  selector:
+    app: pricing-service
+  ports:
+    - name: metrics
+      port: 8080
+      targetPort: http
